@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>帆软校企合作方案 · 产教融合</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #e8382d;
+      --primary-light: #ff6b5e;
+      --primary-dark: #c0271d;
+      --accent: #f5a623;
+      --dark: #1a1a2e;
+      --dark2: #16213e;
+      --text: #2d2d2d;
+      --text-light: #666;
+      --bg: #f8f9fc;
+      --card-bg: #ffffff;
+      --border: #e8eaf0;
+      --gradient: linear-gradient(135deg, #e8382d 0%, #ff6b5e 100%);
+      --shadow: 0 4px 24px rgba(0,0,0,0.08);
+      --shadow-hover: 0 8px 40px rgba(232,56,45,0.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans SC', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 40px;
+      height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 700; font-size: 17px; color: var(--primary);
+      text-decoration: none;
+    }
+    .nav-logo .dot { width: 8px; height: 8px; background: var(--primary); border-radius: 50%; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--text-light); font-size: 14px;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--primary); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--dark);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      padding-top: 64px;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 60% 50%, rgba(232,56,45,0.25) 0%, transparent 60%),
+                  radial-gradient(ellipse at 10% 80%, rgba(245,166,35,0.12) 0%, transparent 50%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0; opacity: 0.04;
+      background-image: linear-gradient(#fff 1px, transparent 1px),
+                        linear-gradient(90deg, #fff 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-content {
+      position: relative; z-index: 1; text-align: center;
+      max-width: 800px; padding: 40px 24px;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(232,56,45,0.15); border: 1px solid rgba(232,56,45,0.4);
+      color: #ff8a82; font-size: 13px; font-weight: 500;
+      padding: 6px 18px; border-radius: 20px; margin-bottom: 28px;
+      letter-spacing: 2px;
+    }
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 64px); font-weight: 700;
+      color: #fff; line-height: 1.2; margin-bottom: 16px;
+      letter-spacing: -0.5px;
+    }
+    .hero h1 span { color: var(--primary-light); }
+    .hero-sub {
+      font-size: 18px; color: rgba(255,255,255,0.65);
+      margin-bottom: 12px; font-weight: 300;
+    }
+    .hero-slogan {
+      font-size: 15px; color: rgba(255,255,255,0.45);
+      margin-bottom: 48px; letter-spacing: 1px;
+    }
+    .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--gradient); color: #fff;
+      padding: 14px 36px; border-radius: 8px;
+      text-decoration: none; font-size: 15px; font-weight: 500;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(232,56,45,0.4);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(232,56,45,0.5); }
+    .btn-outline {
+      background: transparent; color: rgba(255,255,255,0.8);
+      padding: 14px 36px; border-radius: 8px;
+      text-decoration: none; font-size: 15px; font-weight: 500;
+      border: 1px solid rgba(255,255,255,0.25);
+      transition: border-color .2s, color .2s;
+    }
+    .btn-outline:hover { border-color: rgba(255,255,255,0.6); color: #fff; }
+
+    /* hero scroll hint */
+    .scroll-hint {
+      position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: rgba(255,255,255,0.35); font-size: 12px;
+    }
+    .scroll-arrow {
+      width: 20px; height: 20px; border-right: 2px solid rgba(255,255,255,0.3);
+      border-bottom: 2px solid rgba(255,255,255,0.3);
+      transform: rotate(45deg); animation: bounce 1.5s infinite;
+    }
+    @keyframes bounce { 0%,100%{transform:rotate(45deg) translateY(0)} 50%{transform:rotate(45deg) translateY(6px)} }
+
+    /* ── STATS ── */
+    .stats-section {
+      background: var(--dark2);
+      padding: 64px 40px;
+    }
+    .stats-grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2px; background: rgba(255,255,255,0.05);
+    }
+    .stat-item {
+      background: var(--dark2); padding: 40px 28px; text-align: center;
+      transition: background .2s;
+    }
+    .stat-item:hover { background: rgba(232,56,45,0.08); }
+    .stat-num {
+      font-size: 44px; font-weight: 700; color: var(--primary-light);
+      line-height: 1; margin-bottom: 8px;
+    }
+    .stat-num span { font-size: 22px; font-weight: 400; }
+    .stat-label { font-size: 13px; color: rgba(255,255,255,0.5); }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 80px 40px; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 56px; }
+    .section-num {
+      font-size: 11px; font-weight: 700; letter-spacing: 4px;
+      color: var(--primary); text-transform: uppercase; margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(26px, 3.5vw, 40px); font-weight: 700;
+      color: var(--dark); margin-bottom: 16px;
+    }
+    .section-desc { font-size: 15px; color: var(--text-light); max-width: 540px; margin: 0 auto; }
+
+    /* ── ABOUT / INTRO CARDS ── */
+    .intro-cards {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .intro-card {
+      background: var(--card-bg); border-radius: 16px; padding: 36px 32px;
+      border: 1px solid var(--border);
+      transition: transform .25s, box-shadow .25s;
+      position: relative; overflow: hidden;
+    }
+    .intro-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--gradient);
+    }
+    .intro-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+    .intro-card .icon {
+      width: 52px; height: 52px; background: rgba(232,56,45,0.08);
+      border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      font-size: 24px; margin-bottom: 20px;
+    }
+    .intro-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; color: var(--dark); }
+    .intro-card p { font-size: 14px; color: var(--text-light); line-height: 1.8; }
+
+    /* ── MARKET POSITION ── */
+    .market-section { background: #fff; }
+    .market-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
+      align-items: center;
+    }
+    .market-info h3 {
+      font-size: 24px; font-weight: 700; color: var(--dark); margin-bottom: 20px;
+    }
+    .market-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    .market-list li {
+      display: flex; align-items: flex-start; gap: 12px; font-size: 14px; color: var(--text);
+    }
+    .market-list li .badge {
+      min-width: 56px; background: var(--gradient); color: #fff;
+      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px;
+      text-align: center; margin-top: 2px;
+    }
+    .chart-bars { display: flex; flex-direction: column; gap: 16px; padding: 32px; background: var(--bg); border-radius: 16px; }
+    .chart-bar-item { }
+    .chart-bar-label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+    .chart-bar-label .name { color: var(--text); font-weight: 500; }
+    .chart-bar-label .pct { color: var(--primary); font-weight: 700; }
+    .chart-bar-track { height: 10px; background: var(--border); border-radius: 5px; overflow: hidden; }
+    .chart-bar-fill {
+      height: 100%; background: var(--gradient); border-radius: 5px;
+      transition: width 1s ease;
+    }
+    .chart-bar-fill.gray { background: linear-gradient(135deg, #aaa, #ccc); }
+
+    /* ── COOPERATION CONTENT ── */
+    .coop-section { background: var(--bg); }
+    .coop-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+    .coop-card {
+      background: var(--card-bg); border-radius: 16px; overflow: hidden;
+      border: 1px solid var(--border);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .coop-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+    .coop-card-head {
+      padding: 28px 28px 20px;
+      background: var(--gradient); color: #fff;
+    }
+    .coop-card-head .cnum {
+      font-size: 11px; font-weight: 700; letter-spacing: 3px; opacity: .7; margin-bottom: 8px;
+    }
+    .coop-card-head h3 { font-size: 20px; font-weight: 700; }
+    .coop-card-body { padding: 24px 28px; }
+    .coop-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .coop-list li { font-size: 13.5px; color: var(--text); display: flex; gap: 10px; }
+    .coop-list li::before { content: '→'; color: var(--primary); font-weight: 700; flex-shrink: 0; }
+
+    /* ── PRODUCTS ── */
+    .products-section { background: #fff; }
+    .products-tabs {
+      display: flex; gap: 8px; margin-bottom: 40px; flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 10px 24px; border-radius: 8px; font-size: 14px;
+      cursor: pointer; border: 1.5px solid var(--border); background: #fff;
+      color: var(--text-light); transition: all .2s; font-weight: 500;
+    }
+    .tab-btn.active {
+      background: var(--gradient); color: #fff; border-color: transparent;
+      box-shadow: 0 4px 16px rgba(232,56,45,0.3);
+    }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .product-detail {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
+    }
+    .product-detail-text h3 { font-size: 28px; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+    .product-detail-text .tag {
+      display: inline-block; background: rgba(232,56,45,0.08); color: var(--primary);
+      font-size: 12px; padding: 3px 10px; border-radius: 4px; margin-bottom: 20px; font-weight: 500;
+    }
+    .product-detail-text p { font-size: 14px; color: var(--text-light); margin-bottom: 20px; line-height: 1.8; }
+    .feature-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .feature-list li {
+      font-size: 13.5px; color: var(--text); display: flex; align-items: flex-start; gap: 10px;
+    }
+    .feature-list li .dot2 {
+      width: 6px; height: 6px; background: var(--primary); border-radius: 50%; margin-top: 7px; flex-shrink: 0;
+    }
+    .product-visual {
+      background: var(--bg); border-radius: 16px; padding: 32px;
+      display: flex; flex-direction: column; gap: 16px;
+      border: 1px solid var(--border);
+    }
+    .product-metric {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 18px; background: #fff; border-radius: 10px; border: 1px solid var(--border);
+    }
+    .product-metric-label { font-size: 13px; color: var(--text-light); }
+    .product-metric-val { font-size: 22px; font-weight: 700; color: var(--primary); }
+
+    /* ── CERTIFICATION ── */
+    .cert-section { background: var(--dark); }
+    .cert-section .section-title { color: #fff; }
+    .cert-section .section-desc { color: rgba(255,255,255,0.5); }
+    .cert-path {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 2px; background: rgba(255,255,255,0.05);
+    }
+    .cert-step {
+      padding: 40px 24px; text-align: center;
+      background: var(--dark);
+      position: relative;
+      transition: background .2s;
+    }
+    .cert-step:hover { background: rgba(232,56,45,0.1); }
+    .cert-step .step-num {
+      font-size: 48px; font-weight: 700; color: rgba(232,56,45,0.25);
+      margin-bottom: 12px; line-height: 1;
+    }
+    .cert-step h4 { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+    .cert-step p { font-size: 12px; color: rgba(255,255,255,0.45); line-height: 1.6; }
+    .cert-benefits {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px; margin-top: 48px;
+    }
+    .cert-benefit {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px; padding: 24px;
+    }
+    .cert-benefit h5 { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+    .cert-benefit p { font-size: 12.5px; color: rgba(255,255,255,0.45); line-height: 1.7; }
+
+    /* ── ECOSYSTEM ── */
+    .eco-section { background: var(--bg); }
+    .eco-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+    .eco-card {
+      background: #fff; border-radius: 14px; padding: 32px 24px;
+      border: 1px solid var(--border); text-align: center;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .eco-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+    .eco-icon {
+      width: 64px; height: 64px; margin: 0 auto 20px;
+      background: rgba(232,56,45,0.07); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-size: 28px;
+    }
+    .eco-card h4 { font-size: 16px; font-weight: 700; color: var(--dark); margin-bottom: 10px; }
+    .eco-card p { font-size: 13px; color: var(--text-light); line-height: 1.7; }
+
+    /* ── CTA ── */
+    .cta-section {
+      background: var(--gradient);
+      padding: 100px 40px; text-align: center;
+    }
+    .cta-section h2 { font-size: clamp(28px, 4vw, 48px); font-weight: 700; color: #fff; margin-bottom: 16px; }
+    .cta-section p { font-size: 16px; color: rgba(255,255,255,0.8); margin-bottom: 40px; }
+    .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-white {
+      background: #fff; color: var(--primary);
+      padding: 14px 40px; border-radius: 8px;
+      text-decoration: none; font-size: 15px; font-weight: 700;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.2); }
+    .btn-ghost {
+      background: transparent; color: rgba(255,255,255,0.9);
+      padding: 14px 40px; border-radius: 8px;
+      text-decoration: none; font-size: 15px; font-weight: 500;
+      border: 1.5px solid rgba(255,255,255,0.5);
+      transition: all .2s;
+    }
+    .btn-ghost:hover { border-color: #fff; color: #fff; background: rgba(255,255,255,0.1); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark); padding: 48px 40px;
+      text-align: center;
+    }
+    .footer-logo { font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 12px; }
+    .footer-logo span { color: var(--primary-light); }
+    footer p { font-size: 13px; color: rgba(255,255,255,0.35); }
+
+    /* ── ANIMATIONS ── */
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+    .fade-in.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      section { padding: 60px 20px; }
+      .stats-section { padding: 48px 20px; }
+      .market-grid { grid-template-columns: 1fr; }
+      .product-detail { grid-template-columns: 1fr; }
+      .cta-section { padding: 72px 20px; }
+      footer { padding: 40px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="dot"></div>
+    帆软校企合作
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">关于帆软</a></li>
+    <li><a href="#cooperation">合作内容</a></li>
+    <li><a href="#products">产品体系</a></li>
+    <li><a href="#certification">认证体系</a></li>
+    <li><a href="#ecosystem">生态支持</a></li>
+    <li><a href="#contact">联系我们</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content fade-in">
+    <div class="hero-tag">2026 · 产教融合方案</div>
+    <h1>新质发展<br/><span>数智创变</span></h1>
+    <p class="hero-sub">帆软校企合作方案</p>
+    <p class="hero-slogan">助力产教融合，共育数据英才</p>
+    <div class="hero-btns">
+      <a href="#cooperation" class="btn-primary">了解合作方案</a>
+      <a href="#about" class="btn-outline">关于帆软</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-section">
+  <div class="stats-grid fade-in">
+    <div class="stat-item">
+      <div class="stat-num">359<span>家</span></div>
+      <div class="stat-label">中国500强企业选择帆软</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">36000<span>+</span></div>
+      <div class="stat-label">中大型客户</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">307<span>万+</span></div>
+      <div class="stat-label">社区注册用户数</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">170000<span>+</span></div>
+      <div class="stat-label">社区职业认证数</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">9<span>年</span></div>
+      <div class="stat-label">连续九年BI市场占有率第一</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <div class="section-num">01 · About FineReport</div>
+      <h2 class="section-title">关于帆软</h2>
+      <p class="section-desc">深耕企业级数据分析与管理领域，持续引领中国商业智能市场</p>
+    </div>
+    <div class="intro-cards">
+      <div class="intro-card fade-in">
+        <div class="icon">🏆</div>
+        <h3>连续九年市场第一</h3>
+        <p>连续九年稳居中国商业智能和分析软件市场占有率第一（19.8%），连续三年中国零代码软件市场占有率第一（37%）。</p>
+      </div>
+      <div class="intro-card fade-in">
+        <div class="icon">🏭</div>
+        <h3>行业覆盖广泛</h3>
+        <p>中国制造业BI市场占有率第一（29.9%），中国金融业BI市场占有率第一（25.7%），超36,000家中大型客户信赖选择。</p>
+      </div>
+      <div class="intro-card fade-in">
+        <div class="icon">🔒</div>
+        <h3>信创自主可控</h3>
+        <p>2019年制定国产化战略，帆软信创实验室成立，2022年发布FR/BI信创版产品，信创产品自主率高达99.67%。</p>
+      </div>
+      <div class="intro-card fade-in">
+        <div class="icon">🎓</div>
+        <h3>深耕高校生态</h3>
+        <p>与全国众多高校建立深度合作关系，提供完整的教学资源体系、实训平台与职业认证，共育新时代数据人才。</p>
+      </div>
+    </div>
+
+    <!-- Market Position -->
+    <div class="market-section" style="margin-top:60px; padding: 48px; border-radius: 20px; border: 1px solid var(--border);">
+      <div class="market-grid">
+        <div class="market-info fade-in">
+          <h3>市场地位一览</h3>
+          <ul class="market-list">
+            <li>
+              <span class="badge">BI 第一</span>
+              <span>连续九年中国商业智能和分析软件市场占有率第一，市占率 19.8%</span>
+            </li>
+            <li>
+              <span class="badge">零代码</span>
+              <span>连续三年中国零代码软件市场占有率第一（简道云），市占率 37%</span>
+            </li>
+            <li>
+              <span class="badge">制造业</span>
+              <span>中国制造业 BI 市场占有率第一，市占率 29.9%</span>
+            </li>
+            <li>
+              <span class="badge">金融业</span>
+              <span>中国金融业 BI 市场占有率第一，市占率 25.7%</span>
+            </li>
+          </ul>
+        </div>
+        <div class="chart-bars fade-in">
+          <div style="font-size:13px; font-weight:700; color:var(--text-light); margin-bottom:8px;">BI市场份额对比</div>
+          <div class="chart-bar-item">
+            <div class="chart-bar-label"><span class="name">帆软</span><span class="pct">19.8%</span></div>
+            <div class="chart-bar-track"><div class="chart-bar-fill" style="width:0%" data-width="66%"></div></div>
+          </div>
+          <div class="chart-bar-item">
+            <div class="chart-bar-label"><span class="name">NO.2</span><span class="pct">9.1%</span></div>
+            <div class="chart-bar-track"><div class="chart-bar-fill gray" style="width:0%" data-width="30%"></div></div>
+          </div>
+          <div class="chart-bar-item">
+            <div class="chart-bar-label"><span class="name">NO.3</span><span class="pct">7.2%</span></div>
+            <div class="chart-bar-track"><div class="chart-bar-fill gray" style="width:0%" data-width="24%"></div></div>
+          </div>
+          <div style="font-size:13px; font-weight:700; color:var(--text-light); margin:16px 0 8px;">零代码市场份额对比</div>
+          <div class="chart-bar-item">
+            <div class="chart-bar-label"><span class="name">帆软(简道云)</span><span class="pct">37%</span></div>
+            <div class="chart-bar-track"><div class="chart-bar-fill" style="width:0%" data-width="100%"></div></div>
+          </div>
+          <div class="chart-bar-item">
+            <div class="chart-bar-label"><span class="name">NO.2</span><span class="pct">17.6%</span></div>
+            <div class="chart-bar-track"><div class="chart-bar-fill gray" style="width:0%" data-width="48%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COOPERATION -->
+<section id="cooperation" class="coop-section">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <div class="section-num">02 · Cooperation</div>
+      <h2 class="section-title">校企合作内容</h2>
+      <p class="section-desc">帆软提供全方位的产教融合支持，覆盖教学、实训、认证、就业全链路</p>
+    </div>
+    <div class="coop-grid">
+      <div class="coop-card fade-in">
+        <div class="coop-card-head">
+          <div class="cnum">PART 01</div>
+          <h3>📚 教学资源支持</h3>
+        </div>
+        <div class="coop-card-body">
+          <ul class="coop-list">
+            <li>提供完整的数据分析课程体系与教材</li>
+            <li>FineReport、FineBI、简道云配套教学资源包</li>
+            <li>课程案例库与行业实际项目案例</li>
+            <li>教师培训与教学认证支持</li>
+            <li>线上教学平台与视频课程资源</li>
+          </ul>
+        </div>
+      </div>
+      <div class="coop-card fade-in">
+        <div class="coop-card-head">
+          <div class="cnum">PART 02</div>
+          <h3>🖥️ 实训平台提供</h3>
+        </div>
+        <div class="coop-card-body">
+          <ul class="coop-list">
+            <li>免费提供院校版软件授权</li>
+            <li>云端实训环境，开箱即用</li>
+            <li>实训任务包与考核评估体系</li>
+            <li>企业级真实数据场景模拟</li>
+            <li>学生学习进度追踪管理系统</li>
+          </ul>
+        </div>
+      </div>
+      <div class="coop-card fade-in">
+        <div class="coop-card-head">
+          <div class="cnum">PART 03</div>
+          <h3>🏅 职业认证体系</h3>
+        </div>
+        <div class="coop-card-body">
+          <ul class="coop-list">
+            <li>帆软FCA/FCP/FCE认证体系</li>
+            <li>认证与学校课程学分深度对接</li>
+            <li>170,000+ 社区职业认证背书</li>
+            <li>受企业广泛认可的技能证书</li>
+            <li>认证配套学习路径与备考资料</li>
+          </ul>
+        </div>
+      </div>
+      <div class="coop-card fade-in">
+        <div class="coop-card-head">
+          <div class="cnum">PART 04</div>
+          <h3>💼 就业实习对接</h3>
+        </div>
+        <div class="coop-card-body">
+          <ul class="coop-list">
+            <li>36,000+ 合作企业岗位对接</li>
+            <li>帆软生态合作伙伴优先内推</li>
+            <li>企业实习项目与导师制度</li>
+            <li>校招直通车与专场招聘活动</li>
+            <li>学生职业发展指导与规划</li>
+          </ul>
+        </div>
+      </div>
+      <div class="coop-card fade-in">
+        <div class="coop-card-head">
+          <div class="cnum">PART 05</div>
+          <h3>🔬 科研合作支持</h3>
+        </div>
+        <div class="coop-card-body">
+          <ul class="coop-list">
+            <li>产学研合作与联合课题支持</li>
+            <li>数据治理与分析前沿技术共研</li>
+            <li>帆软技术专家进校交流讲座</li>
+            <li>学生竞赛与创新项目扶持</li>
+            <li>与帆软研究院深度技术合作</li>
+          </ul>
+        </div>
+      </div>
+      <div class="coop-card fade-in">
+        <div class="coop-card-head">
+          <div class="cnum">PART 06</div>
+          <h3>🤝 品牌共建赋能</h3>
+        </div>
+        <div class="coop-card-body">
+          <ul class="coop-list">
+            <li>共建数据分析特色专业方向</li>
+            <li>帆软认证实训基地挂牌授权</li>
+            <li>联合举办数据行业峰会与论坛</li>
+            <li>学校品牌在帆软官方渠道宣传</li>
+            <li>共建校企合作典型案例发布</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" class="products-section">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <div class="section-num">03 · Products</div>
+      <h2 class="section-title">核心产品体系</h2>
+      <p class="section-desc">三大核心产品，覆盖报表、数据分析、业务管理全场景</p>
+    </div>
+    <div class="products-tabs fade-in">
+      <button class="tab-btn active" onclick="switchTab('fr')">FineReport · 报表工具</button>
+      <button class="tab-btn" onclick="switchTab('bi')">FineBI · 数据分析</button>
+      <button class="tab-btn" onclick="switchTab('jdy')">简道云 · 业务管理</button>
+    </div>
+
+    <div id="tab-fr" class="tab-content active fade-in">
+      <div class="product-detail">
+        <div class="product-detail-text">
+          <h3>FineReport</h3>
+          <span class="tag">企业级报表工具</span>
+          <p>中国市场占有率第一的企业级报表工具，以"类Excel设计"为核心理念，帮助企业快速构建各类中国式复杂报表和数据填报场景。</p>
+          <ul class="feature-list">
+            <li><span class="dot2"></span>类Excel操作，零代码拖拽设计复杂报表</li>
+            <li><span class="dot2"></span>支持多数据源连接，兼容主流数据库</li>
+            <li><span class="dot2"></span>支持大屏可视化，移动端自适应</li>
+            <li><span class="dot2"></span>完善的权限管理与定时调度功能</li>
+            <li><span class="dot2"></span>信创版本，100%自主可控，安全合规</li>
+            <li><span class="dot2"></span>配套完整教学课程与高校实训资源包</li>
+          </ul>
+        </div>
+        <div class="product-visual">
+          <div class="product-metric"><span class="product-metric-label">市场占有率</span><span class="product-metric-val">NO.1</span></div>
+          <div class="product-metric"><span class="product-metric-label">服务企业客户</span><span class="product-metric-val">36,000+</span></div>
+          <div class="product-metric"><span class="product-metric-label">信创产品自主率</span><span class="product-metric-val">99.67%</span></div>
+          <div class="product-metric"><span class="product-metric-label">适用角色</span><span class="product-metric-val" style="font-size:16px">IT/运维/开发</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-bi" class="tab-content fade-in">
+      <div class="product-detail">
+        <div class="product-detail-text">
+          <h3>FineBI</h3>
+          <span class="tag">自助数据分析平台</span>
+          <p>面向业务用户的自助式数据分析工具，让不懂代码的业务人员也能独立完成数据探索与可视化分析，推动数据驱动决策落地。</p>
+          <ul class="feature-list">
+            <li><span class="dot2"></span>拖拽式可视化分析，0 代码门槛</li>
+            <li><span class="dot2"></span>内置多维分析、钻取、联动等高级功能</li>
+            <li><span class="dot2"></span>智能推荐图表类型，辅助分析决策</li>
+            <li><span class="dot2"></span>企业级数据权限与多人协作机制</li>
+            <li><span class="dot2"></span>与 FineReport 无缝集成，形成完整BI链路</li>
+            <li><span class="dot2"></span>覆盖数据处理、分析、展现全流程</li>
+          </ul>
+        </div>
+        <div class="product-visual">
+          <div class="product-metric"><span class="product-metric-label">BI市场占有率</span><span class="product-metric-val">19.8%</span></div>
+          <div class="product-metric"><span class="product-metric-label">制造业市场</span><span class="product-metric-val">29.9%</span></div>
+          <div class="product-metric"><span class="product-metric-label">金融业市场</span><span class="product-metric-val">25.7%</span></div>
+          <div class="product-metric"><span class="product-metric-label">适用角色</span><span class="product-metric-val" style="font-size:16px">业务/分析师</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-jdy" class="tab-content fade-in">
+      <div class="product-detail">
+        <div class="product-detail-text">
+          <h3>简道云</h3>
+          <span class="tag">零代码业务管理平台</span>
+          <p>连续三年零代码市场占有率第一的零代码应用开发平台，让业务部门自主搭建管理应用，无需IT介入，快速响应业务需求变化。</p>
+          <ul class="feature-list">
+            <li><span class="dot2"></span>零代码拖拽构建表单、流程、报表</li>
+            <li><span class="dot2"></span>内置审批流、数据看板、自动化功能</li>
+            <li><span class="dot2"></span>开箱即用的行业解决方案模板</li>
+            <li><span class="dot2"></span>API 开放平台，轻松与第三方系统集成</li>
+            <li><span class="dot2"></span>支持企业微信、钉钉、飞书等平台集成</li>
+            <li><span class="dot2"></span>连续三年零代码市场占有率第一</li>
+          </ul>
+        </div>
+        <div class="product-visual">
+          <div class="product-metric"><span class="product-metric-label">零代码市场占有率</span><span class="product-metric-val">37%</span></div>
+          <div class="product-metric"><span class="product-metric-label">行业排名</span><span class="product-metric-val">连续3年NO.1</span></div>
+          <div class="product-metric"><span class="product-metric-label">开箱即用模板</span><span class="product-metric-val">1000+</span></div>
+          <div class="product-metric"><span class="product-metric-label">适用角色</span><span class="product-metric-val" style="font-size:16px">业务/管理者</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATION -->
+<section id="certification" class="cert-section">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <div class="section-num">04 · Certification</div>
+      <h2 class="section-title">帆软认证体系</h2>
+      <p class="section-desc">权威认证助力学生职业发展，与企业用人标准无缝对接</p>
+    </div>
+    <div class="cert-path fade-in">
+      <div class="cert-step">
+        <div class="step-num">01</div>
+        <h4>FCA</h4>
+        <p>帆软认证分析师<br/>Certified Analyst<br/><br/>入门级认证，掌握基础数据分析与报表制作能力</p>
+      </div>
+      <div class="cert-step">
+        <div class="step-num">02</div>
+        <h4>FCP</h4>
+        <p>帆软认证专业师<br/>Certified Professional<br/><br/>进阶认证，具备完整数据分析项目实施能力</p>
+      </div>
+      <div class="cert-step">
+        <div class="step-num">03</div>
+        <h4>FCE</h4>
+        <p>帆软认证工程师<br/>Certified Engineer<br/><br/>专家级认证，具备企业级数据平台架构能力</p>
+      </div>
+      <div class="cert-step">
+        <div class="step-num">∞</div>
+        <h4>持续成长</h4>
+        <p>社区生态支持<br/>170,000+ 认证用户<br/><br/>加入帆软认证生态，与行业专家共同成长</p>
+      </div>
+    </div>
+    <div class="cert-benefits fade-in">
+      <div class="cert-benefit">
+        <h5>🎓 学分对接</h5>
+        <p>帆软认证与高校课程学分体系深度对接，修习认证即可获得相应学分，推动产教融合落到实处。</p>
+      </div>
+      <div class="cert-benefit">
+        <h5>🏢 企业认可</h5>
+        <p>受36,000+帆软合作企业广泛认可，持证上岗，在求职时具有明显竞争优势。</p>
+      </div>
+      <div class="cert-benefit">
+        <h5>📖 完整学习路径</h5>
+        <p>配套系统化学习路径、在线课程与备考资料，帮助学生高效备考并顺利通过认证。</p>
+      </div>
+      <div class="cert-benefit">
+        <h5>🌐 社区生态</h5>
+        <p>加入307万+注册用户的帆软社区，获取最新技术资讯、案例分享和问题解答支持。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ECOSYSTEM -->
+<section id="ecosystem" class="eco-section">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <div class="section-num">05 · Ecosystem</div>
+      <h2 class="section-title">生态支持体系</h2>
+      <p class="section-desc">帆软构建完整的校企合作生态，为院校与学生提供全方位持续支持</p>
+    </div>
+    <div class="eco-grid">
+      <div class="eco-card fade-in">
+        <div class="eco-icon">🌐</div>
+        <h4>帆软社区</h4>
+        <p>307万+用户的活跃学习社区，提供技术问答、案例分享、课程资源，是学生自主学习的最佳平台。</p>
+      </div>
+      <div class="eco-card fade-in">
+        <div class="eco-icon">📱</div>
+        <h4>移动学习平台</h4>
+        <p>配套移动端学习应用，支持碎片化学习，随时随地练习帆软产品操作技能，学习不受限。</p>
+      </div>
+      <div class="eco-card fade-in">
+        <div class="eco-icon">🎯</div>
+        <h4>专属实训环境</h4>
+        <p>为合作院校提供独立云端实训空间，内置真实业务场景数据，开箱即用，无需配置本地环境。</p>
+      </div>
+      <div class="eco-card fade-in">
+        <div class="eco-icon">👨‍🏫</div>
+        <h4>教师赋能计划</h4>
+        <p>定期举办教师培训营与教学研讨会，提升教师数据分析教学能力，保障教学质量与课程深度。</p>
+      </div>
+      <div class="eco-card fade-in">
+        <div class="eco-icon">🏆</div>
+        <h4>学科竞赛支持</h4>
+        <p>支持学生参与全国数据分析类竞赛，提供命题建议、赛题资源与专家评委，促进以赛促学。</p>
+      </div>
+      <div class="eco-card fade-in">
+        <div class="eco-icon">💼</div>
+        <h4>就业直通车</h4>
+        <p>联通帆软生态合作伙伴企业，为优秀毕业生开辟就业绿色通道，实现产教融合到就业的闭环。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact" class="cta-section">
+  <div class="fade-in">
+    <h2>开启校企合作新篇章</h2>
+    <p>助力产教融合，共育数智时代的数据英才</p>
+    <div class="cta-btns">
+      <a href="https://www.fanruan.com" target="_blank" class="btn-white">访问帆软官网</a>
+      <a href="https://edu.fanruan.com" target="_blank" class="btn-ghost">了解高校合作</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">帆软<span>FanRuan</span></div>
+  <p style="margin-top:8px;">连续九年中国商业智能和分析软件市场占有率第一</p>
+  <p style="margin-top:16px; font-size:12px;">© 2026 帆软软件有限公司 · 数据来源：IDC《2024H1中国商业智能和分析软件市场跟踪报告》</p>
+</footer>
+
+<script>
+  // Tab switching
+  function switchTab(id) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // Intersection Observer for fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80 * (Array.from(entry.target.parentElement?.children || []).indexOf(entry.target)));
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Animate bars when visible
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.chart-bar-fill').forEach(bar => {
+          bar.style.width = bar.dataset.width;
+        });
+        barObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('.chart-bars').forEach(el => barObserver.observe(el));
+
+  // Hero fade in on load
+  setTimeout(() => {
+    document.querySelector('.hero .fade-in')?.classList.add('visible');
+  }, 200);
+</script>
+
+</body>
+</html>
